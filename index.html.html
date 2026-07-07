@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vineet Job — Fixed Income & Treasury Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#ffffff;--bg-alt:#f7f7f9;--text:#12162b;--text-muted:#5e6278;
+  --accent:#1b4f72;--accent-hover:#154360;--accent-soft:rgba(27,79,114,.07);
+  --gold:#b7950b;--gold-soft:rgba(183,149,11,.08);
+  --border:#e5e5ec;--card-shadow:0 1px 3px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.045);
+  --radius:16px;--nav-h:68px;--max-w:1080px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 clamp(20px,4vw,48px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;color:var(--accent)}
+.nav-links{margin-left:auto;display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--text-muted);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{margin-left:24px;padding:8px 20px;border-radius:8px;background:var(--accent);color:#fff!important;font-weight:600;font-size:.82rem;transition:background .2s,transform .2s}
+.nav-cta:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;margin-left:auto;z-index:110}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:calc(var(--nav-h)+40px) clamp(20px,5vw,60px) 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-180px;right:-180px;width:550px;height:550px;background:radial-gradient(circle,rgba(27,79,114,.06) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:var(--max-w);margin:0 auto;width:100%}
+.hero-tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;animation:fadeUp .6s ease both}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:20px;animation:fadeUp .6s .1s ease both}
+.hero h1 span{display:block}
+.hero-sub{font-size:1.1rem;color:var(--text-muted);max-width:600px;line-height:1.8;font-weight:300;animation:fadeUp .6s .2s ease both}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;animation:fadeUp .6s .3s ease both}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem;transition:background .2s,transform .15s}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;border:1.5px solid var(--border);font-weight:600;font-size:.9rem;color:var(--text);transition:border-color .2s,transform .15s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:48px;margin-top:56px;animation:fadeUp .6s .4s ease both}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text-muted);margin-top:4px;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.section{padding:80px clamp(20px,5vw,60px)}
+.section:nth-child(even){background:var(--bg-alt)}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+.section-tag{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:40px}
+.section-title em{font-style:italic;color:var(--accent)}
+
+.about-text{font-size:1.05rem;color:var(--text-muted);line-height:1.9;max-width:720px;margin-bottom:36px}
+.about-text strong{color:var(--text);font-weight:600}
+.stack-label{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.tag{padding:7px 16px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:600;transition:transform .2s}
+.tag:hover{transform:translateY(-2px)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.info-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px;transition:box-shadow .25s}
+.section:nth-child(even) .info-card{background:#fff}
+.info-card:hover{box-shadow:var(--card-shadow)}
+.info-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px}
+.info-label{font-size:.72rem;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.info-value{font-size:.92rem;font-weight:600;margin-top:2px}
+
+.exp-card{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:32px 34px;margin-bottom:24px;cursor:pointer;transition:box-shadow .25s,border-color .25s}
+.section:nth-child(even) .exp-card{background:#fff}
+.exp-card:hover{box-shadow:var(--card-shadow);border-color:var(--accent)}
+.icon-circle{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.exp-top{display:flex;align-items:flex-start;gap:18px}
+.exp-role{font-weight:700;font-size:1.05rem}
+.exp-meta{font-size:.88rem;color:var(--accent);font-weight:500;margin-top:2px}
+.exp-date{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--text-muted);white-space:nowrap;background:var(--bg-alt);padding:5px 14px;border-radius:8px;flex-shrink:0}
+.exp-details{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .35s;opacity:0}
+.exp-card.open .exp-details{max-height:900px;opacity:1}
+.exp-bullets{list-style:none;padding:16px 0 0 62px}
+.exp-bullets li{position:relative;padding:5px 0 5px 20px;font-size:.88rem;color:var(--text-muted);line-height:1.7}
+.exp-bullets li::before{content:'\2192';position:absolute;left:0;color:var(--accent);font-weight:700}
+.exp-toggle{display:block;padding:8px 0 0 62px;font-size:.78rem;color:var(--accent);font-weight:600}
+
+.instr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.instr-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;transition:box-shadow .25s,border-color .25s}
+.section:nth-child(even) .instr-card{background:#fff}
+.instr-card:hover{box-shadow:var(--card-shadow);border-color:var(--accent)}
+.instr-icon{font-size:1.8rem;margin-bottom:10px}
+.instr-name{font-weight:700;font-size:.95rem;margin-bottom:4px}
+.instr-desc{font-size:.8rem;color:var(--text-muted);line-height:1.5}
+
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:40px}
+.edu-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 30px;transition:box-shadow .25s}
+.section:nth-child(even) .edu-card{background:#fff}
+.edu-card:hover{box-shadow:var(--card-shadow)}
+.edu-degree{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.edu-school{font-size:.9rem;color:var(--text-muted)}
+.edu-note{font-size:.82rem;color:var(--accent);font-style:italic;margin-top:6px;line-height:1.5}
+.edu-year{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:6px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cert-card{display:flex;align-items:flex-start;gap:14px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;transition:box-shadow .25s}
+.section:nth-child(even) .cert-card{background:#fff}
+.cert-card:hover{box-shadow:var(--card-shadow)}
+.cert-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.cert-title{font-weight:700;font-size:.92rem;margin-bottom:2px}
+.cert-sub{font-size:.8rem;color:var(--text-muted)}
+
+.contact-text{font-size:1.05rem;color:var(--text-muted);max-width:560px;line-height:1.8;margin-bottom:36px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.contact-card{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px;transition:border-color .2s,box-shadow .25s}
+.section:nth-child(even) .contact-card{background:#fff}
+.contact-card:hover{border-color:var(--accent);box-shadow:var(--card-shadow)}
+.c-icon{font-size:1.3rem;flex-shrink:0}
+.c-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500}
+.c-value{font-size:.9rem;font-weight:600;margin-top:1px}
+.fun-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:40px}
+.fun-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;align-items:flex-start;gap:14px;transition:box-shadow .25s}
+.section:nth-child(even) .fun-card{background:#fff}
+.fun-card:hover{box-shadow:var(--card-shadow)}
+.fun-icon{font-size:1.6rem;flex-shrink:0}
+.fun-title{font-weight:700;font-size:.95rem;margin-bottom:4px}
+.fun-desc{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+
+.footer{text-align:center;padding:32px 20px;font-size:.8rem;color:var(--text-muted);border-top:1px solid var(--border)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:105;align-items:center;justify-content:center;gap:28px}
+  .nav-links.open a{font-size:1.2rem}
+  .hero-stats{gap:28px;flex-wrap:wrap}
+  .exp-date{margin-left:0;margin-top:8px}
+  .exp-top{flex-wrap:wrap}
+  .exp-bullets{padding-left:20px}
+  .exp-toggle{padding-left:20px}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem}
+  .hero-stats{gap:20px}
+  .stat-num{font-size:1.8rem}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <a href="#home" class="nav-logo">VJ.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#instruments">Instruments</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:vineetjob8@gmail.com" class="nav-cta">Hire Me &rarr;</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">MBA Finance &middot; B.E. Computer Science</p>
+    <h1><span>Vineet</span> <span>Job</span></h1>
+    <p class="hero-sub">Fixed Income &amp; Treasury Operations professional with 3+ years at Darashaw &amp; Company &mdash; executing PMS mandates across G-Secs, SDLs, Corporate Bonds, and Money Market instruments. Combining market knowledge with a technology edge.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View Experience &darr;</a>
+      <a href="mailto:vineetjob8@gmail.com" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">7+</div><div class="stat-label">Instrument Classes</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">Trading Platforms</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Promotions in 3 Yrs</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-inner reveal">
+    <p class="section-tag">01 &mdash; About</p>
+    <h2 class="section-title">Who <em>I am</em></h2>
+    <p class="about-text">
+      I'm <strong>Vineet Job</strong>, a Fixed Income and Treasury Operations professional based in Mumbai. At <strong>Darashaw &amp; Company</strong>, I manage investment mandates for PMS clients &mdash; including <strong>Provident Fund, Gratuity, Superannuation, and Pension Trusts</strong> &mdash; covering the full trade lifecycle from deal execution on <strong>NSE RFQ</strong> and <strong>BSE ICCL</strong> to settlement, FIMMDA valuations, and regulatory compliance.
+    </p>
+    <p class="about-text">
+      My <strong>Computer Science engineering</strong> background gives me a technology edge &mdash; I've automated MIS, trade blotters, and reconciliation workflows using <strong>Python and Excel VBA</strong>. I'm seeking to transition into a <strong>Treasury Front Office dealing role</strong>, bringing market knowledge, execution experience, and analytical depth.
+    </p>
+    <p class="stack-label">Treasury &amp; Investments</p>
+    <div class="tags">
+      <span class="tag">Fixed Income Portfolio Mgmt</span>
+      <span class="tag">Trade Execution</span>
+      <span class="tag">Liquidity &amp; Cash Flow Mgmt</span>
+      <span class="tag">PMS Client Mandates</span>
+      <span class="tag">Bond Trading (NSE RFQ / BSE ICCL)</span>
+      <span class="tag">FIMMDA Valuations</span>
+      <span class="tag">Yield &amp; Spread Analysis</span>
+      <span class="tag">Duration Management</span>
+      <span class="tag">Credit Risk Assessment</span>
+      <span class="tag">P&amp;L Reporting</span>
+      <span class="tag">Regulatory Reporting</span>
+    </div>
+    <p class="stack-label">Technology Stack</p>
+    <div class="tags">
+      <span class="tag gold">Python (Pandas, NumPy)</span>
+      <span class="tag gold">Advanced Excel / VBA</span>
+      <span class="tag gold">Power BI</span>
+      <span class="tag gold">Tableau</span>
+      <span class="tag gold">SQL</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><span class="info-icon">&#127891;</span><div><div class="info-label">Education</div><div class="info-value">MMS Finance, XIMR</div></div></div>
+      <div class="info-card"><span class="info-icon">&#128736;</span><div><div class="info-label">Engineering</div><div class="info-value">B.E. Computer Science</div></div></div>
+      <div class="info-card"><span class="info-icon">&#128205;</span><div><div class="info-label">Location</div><div class="info-value">Mumbai, India</div></div></div>
+      <div class="info-card"><span class="info-icon">&#9993;</span><div><div class="info-label">Email</div><div class="info-value">vineetjob8@gmail.com</div></div></div>
+      <div class="info-card"><span class="info-icon">&#128241;</span><div><div class="info-label">Phone</div><div class="info-value">+91 78757 41252</div></div></div>
+      <div class="info-card"><span class="info-icon">&#127760;</span><div><div class="info-label">Languages</div><div class="info-value">English &middot; Hindi &middot; Marathi</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-inner reveal">
+    <p class="section-tag">02 &mdash; Experience</p>
+    <h2 class="section-title">Where I've <em>contributed</em></h2>
+
+    <div class="exp-card" onclick="toggleCard(this)">
+      <div class="exp-top">
+        <div class="icon-circle">&#128200;</div>
+        <div><div class="exp-role">Senior Client Servicing &amp; Dealing Executive</div><div class="exp-meta">Darashaw &amp; Company Pvt. Ltd. &middot; Nariman Point, Mumbai</div></div>
+        <span class="exp-date">Apr 2025 &ndash; Present</span>
+      </div>
+      <span class="exp-toggle">&#9656; Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Lead fixed income portfolio management for PMS clients &mdash; including Provident Fund, Gratuity, Superannuation, and Pension Trusts &mdash; independently driving investment strategy, asset allocation, and mandate compliance.</li>
+        <li>Execute trades in G-Secs, SDLs, Corporate Bonds, CPs, CDs, and T-Bills across primary and secondary markets on NSE RFQ and BSE ICCL, with full ownership of yield optimisation and best-execution outcomes.</li>
+        <li>Drive portfolio restructuring for PMS client accounts, enhancing cash inflows and managing duration targets in alignment with evolving regulatory and mandate requirements.</li>
+        <li>Conduct FIMMDA-based and market valuations of Fixed Income securities for portfolio reporting, NAV computation, and statutory compliance disclosures.</li>
+        <li>Perform credit and yield analysis of issuers to support security selection, exposure management, and ongoing portfolio monitoring.</li>
+        <li>Automated portfolio MIS, trade blotter generation, and settlement reconciliation using Python and Excel VBA, significantly reducing manual dependency and turnaround time.</li>
+        <li>Prepare investment proposals, yield curve analysis decks, and portfolio review presentations for PMS clients and senior management.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="toggleCard(this)">
+      <div class="exp-top">
+        <div class="icon-circle">&#128188;</div>
+        <div><div class="exp-role">Client Servicing &amp; Dealing Executive</div><div class="exp-meta">Darashaw &amp; Company Pvt. Ltd. &middot; Nariman Point, Mumbai</div></div>
+        <span class="exp-date">Apr 2024 &ndash; Apr 2025</span>
+      </div>
+      <span class="exp-toggle">&#9656; Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Managed end-to-end trade lifecycle for fixed income transactions on NSE RFQ and BSE ICCL &mdash; from deal capture through settlement &mdash; for PMS client mandates across trust categories.</li>
+        <li>Monitored bond maturities, coupon schedules, corporate actions, and redemption proceeds across PMS portfolios to maintain accurate investment records.</li>
+        <li>Coordinated with trustees, brokers, custodians, depositories, and clearing entities to ensure seamless end-to-end processing and settlement.</li>
+        <li>Prepared FIMMDA and market valuation reports and supported compliance and regulatory reporting for all client mandates.</li>
+        <li>Managed PMS client onboarding, documentation, broker empanelment, and ongoing regulatory compliance processes.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="toggleCard(this)">
+      <div class="exp-top">
+        <div class="icon-circle">&#127919;</div>
+        <div><div class="exp-role">Management Trainee</div><div class="exp-meta">Darashaw &amp; Company Pvt. Ltd. &middot; Nariman Point, Mumbai</div></div>
+        <span class="exp-date">Apr 2023 &ndash; Apr 2024</span>
+      </div>
+      <span class="exp-toggle">&#9656; Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Executed end-to-end fixed income trades on NSE RFQ and BSE ICCL, coordinating with dealing desks, custodians, and clearing entities to ensure timely bond settlement.</li>
+        <li>Supported regulatory and compliance reporting for fixed income transactions across PMS client accounts.</li>
+        <li>Assisted in portfolio monitoring, coupon and maturity tracking, and preparation of client investment reports under senior supervision.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="toggleCard(this)">
+      <div class="exp-top">
+        <div class="icon-circle">&#128202;</div>
+        <div><div class="exp-role">Management Intern</div><div class="exp-meta">SBI Mutual Fund AMC &middot; Mumbai</div></div>
+        <span class="exp-date">May 2022 &ndash; Jun 2022</span>
+      </div>
+      <span class="exp-toggle">&#9656; Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Performed risk-return analysis of leading equity schemes distributed through the IFA channel, focusing on new NFO launches and portfolio benchmarking.</li>
+        <li>Developed fund selection recommendation frameworks aligned to investor risk profiles and distribution requirements, supported by Python-assisted data analysis.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="instruments">
+  <div class="section-inner reveal">
+    <p class="section-tag">03 &mdash; Instruments</p>
+    <h2 class="section-title">What I <em>trade</em></h2>
+    <div class="instr-grid">
+      <div class="instr-card"><div class="instr-icon">&#127963;</div><div class="instr-name">G-Secs</div><div class="instr-desc">Government Securities &mdash; sovereign bonds across tenors</div></div>
+      <div class="instr-card"><div class="instr-icon">&#128506;</div><div class="instr-name">SDLs</div><div class="instr-desc">State Development Loans &mdash; state government issuances</div></div>
+      <div class="instr-card"><div class="instr-icon">&#127970;</div><div class="instr-name">Corporate Bonds</div><div class="instr-desc">Rated debt from corporates &amp; financial institutions</div></div>
+      <div class="instr-card"><div class="instr-icon">&#128203;</div><div class="instr-name">Commercial Paper</div><div class="instr-desc">Short-term unsecured promissory notes</div></div>
+      <div class="instr-card"><div class="instr-icon">&#127974;</div><div class="instr-name">Certificates of Deposit</div><div class="instr-desc">Bank-issued money market instruments</div></div>
+      <div class="instr-card"><div class="instr-icon">&#128196;</div><div class="instr-name">T-Bills</div><div class="instr-desc">Treasury Bills &mdash; 91, 182, 364-day maturities</div></div>
+      <div class="instr-card"><div class="instr-icon">&#128202;</div><div class="instr-name">Debt Mutual Funds</div><div class="instr-desc">Fixed income fund selection &amp; allocation</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="section-inner reveal">
+    <p class="section-tag">04 &mdash; Education</p>
+    <h2 class="section-title">Where I <em>learned</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Management Studies &ndash; Finance</div>
+        <div class="edu-school">Xavier Institute of Management, Mumbai University</div>
+        <span class="edu-year">2021 &ndash; 2023</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Engineering &ndash; Computer Science</div>
+        <div class="edu-school">Pimpri Chinchwad College of Engineering (P.C.C.O.E.), Pune University</div>
+        <div class="edu-note">Engineering foundation drives Python automation, data modelling &amp; analytical edge in fixed income.</div>
+        <span class="edu-year">2015 &ndash; 2019</span>
+      </div>
+    </div>
+    <p class="section-tag" style="margin-top:40px;">Certifications &amp; Languages</p>
+    <div class="cert-grid" style="margin-top:16px;">
+      <div class="cert-card"><span class="cert-icon">&#127941;</span><div><div class="cert-title">Fixed Income Securities</div><div class="cert-sub">XIMR</div></div></div>
+      <div class="cert-card"><span class="cert-icon">&#128220;</span><div><div class="cert-title">NISM Series V-A: Mutual Fund Distributor</div><div class="cert-sub">National Institute of Securities Markets</div></div></div>
+      <div class="cert-card"><span class="cert-icon">&#127760;</span><div><div class="cert-title">Languages</div><div class="cert-sub">English (Professional) &middot; Hindi (Native) &middot; Marathi (Native)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-inner reveal">
+    <p class="section-tag">05 &mdash; Contact</p>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <p class="contact-text">Seeking Treasury Front Office dealing roles. Open to conversations about fixed income, portfolio analytics, and automation in capital markets. Let's talk.</p>
+    <div class="contact-grid">
+      <a href="mailto:vineetjob8@gmail.com" class="contact-card"><span class="c-icon">&#9993;&#65039;</span><div><div class="c-label">Email</div><div class="c-value">vineetjob8@gmail.com</div></div></a>
+      <a href="tel:+917875741252" class="contact-card"><span class="c-icon">&#128222;</span><div><div class="c-label">Phone</div><div class="c-value">+91 78757 41252</div></div></a>
+      <a href="https://linkedin.com/in/vineet-job" target="_blank" class="contact-card"><span class="c-icon">&#128188;</span><div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/vineet-job</div></div></a>
+      <a href="https://wa.me/917875741252" class="contact-card"><span class="c-icon">&#128172;</span><div><div class="c-label">WhatsApp</div><div class="c-value">+91 78757 41252</div></div></a>
+    </div>
+    <div class="fun-grid">
+      <div class="fun-card"><span class="fun-icon">&#128013;</span><div><div class="fun-title">Python Automation</div><div class="fun-desc">Automated MIS, trade blotters, and settlement reconciliation &mdash; replacing hours of manual work.</div></div></div>
+      <div class="fun-card"><span class="fun-icon">&#128201;</span><div><div class="fun-title">Yield Curve Analysis</div><div class="fun-desc">Investment proposals and yield curve analysis decks for PMS clients and senior management.</div></div></div>
+      <div class="fun-card"><span class="fun-icon">&#128260;</span><div><div class="fun-title">Full Trade Lifecycle</div><div class="fun-desc">Deal execution &rarr; settlement &rarr; valuation &rarr; compliance &mdash; end-to-end ownership across trust categories.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">&copy; 2026 Vineet Job. All rights reserved. &nbsp;&middot;&nbsp; Built with &hearts;</footer>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20)});
+document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open')})});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+var secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',function(){var cur='';secs.forEach(function(s){if(window.scrollY>=s.offsetTop-120)cur=s.id});document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)})});
+function toggleCard(card){card.classList.toggle('open');var t=card.querySelector('.exp-toggle');t.textContent=card.classList.contains('open')?'\u25BE Click to collapse':'\u25B8 Click to expand'}
+</script>
+</body>
+</html>
